@@ -1,0 +1,22 @@
+[project]
+name = "diabetes-risk-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "G-Forge-dev", email = "maghofur02@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "joblib>=1.6.0",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "streamlit>=1.68.0",
+]
+
+[project.scripts]
+diabetes-risk-app = "diabetes_risk_app:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
