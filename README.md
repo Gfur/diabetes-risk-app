@@ -1,13 +1,13 @@
 # Aplikasi Prediksi Risiko Diabetes
 
-Projek akhir mata kuliah Sistem Cerdas: aplikasi web sederhana untuk memprediksi risiko diabetes berdasarkan 8 parameter medis pasien, menggunakan supervised learning (klasifikasi biner) dengan scikit-learn dan Streamlit.
+Projek akhir mata kuliah Sistem Cerdas: prediksi risiko diabetes berdasarkan 8 parameter medis pasien menggunakan supervised learning (klasifikasi biner) dengan scikit-learn. Tersedia dalam bentuk **Jupyter Notebook** (`diabetes_risk_app.ipynb`) dan aplikasi web Streamlit.
 
 ## Fitur
 
-- Form input 8 parameter pasien berbahasa Indonesia (dengan satuan).
+- Input 8 parameter pasien berbahasa Indonesia (dengan satuan).
 - Hasil prediksi positif/negatif beserta probabilitas.
 - Penjelasan faktor risiko terbesar (feature importance).
-- Halaman kualitas model: metrik evaluasi, confusion matrix, dan perbandingan cross-validation.
+- Metrik kualitas model: akurasi, precision, recall, ROC AUC, confusion matrix, dan perbandingan cross-validation.
 
 ## Dataset
 
@@ -24,9 +24,10 @@ Sitasi: Rahman, M. H. *Diabetes Dataset*. Kaggle, 2024. https://www.kaggle.com/d
 ## Struktur Project
 
 ```
+diabetes_risk_app.ipynb       versi Jupyter Notebook (mandiri: training, evaluasi, prediksi)
 diabetes_dataset.csv          data mentah
 model.joblib                  model terlatih (hasil training)
-metrics.json                  metrik evaluasi (dipakai app dan laporan)
+metrics.json                  metrik evaluasi (dipakai notebook, app, dan laporan)
 src/diabetes_risk_app/
   train.py                    pipeline training
   app.py                      aplikasi Streamlit
@@ -34,7 +35,19 @@ src/diabetes_risk_app/
 
 ## Cara Menjalankan
 
-Dependensi dikelola dengan `uv`:
+Dependensi dikelola dengan `uv`.
+
+### Versi Jupyter Notebook (utama)
+
+Buka `diabetes_risk_app.ipynb` di Jupyter Lab/Notebook atau VS Code dengan kernel Python dari environment project. Jika Jupyter belum terpasang:
+
+```bash
+uv run --with jupyter jupyter lab diabetes_risk_app.ipynb
+```
+
+Jalankan cell dari atas ke bawah dari root project. Notebook mencakup seluruh alur: memuat dan membersihkan data, membandingkan dua model dengan CV 5-fold, evaluasi test set, feature importance, menyimpan `model.joblib` + `metrics.json`, dan prediksi pasien baru (ubah nilai dictionary `pasien` lalu jalankan ulang cell prediksi).
+
+### Versi Streamlit (opsional)
 
 ```bash
 # 1. Training model (menghasilkan model.joblib + metrics.json)
@@ -44,7 +57,7 @@ uv run python -m diabetes_risk_app.train
 uv run streamlit run src/diabetes_risk_app/app.py
 ```
 
-Aplikasi membaca `model.joblib` dan `metrics.json` dari root project, jadi tidak perlu retrain setiap kali dijalankan.
+Notebook dan aplikasi membaca `model.joblib` dan `metrics.json` dari root project, jadi tidak perlu retrain setiap kali dijalankan.
 
 ## Pipeline Training
 
